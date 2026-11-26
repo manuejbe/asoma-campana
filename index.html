@@ -1,0 +1,424 @@
+<title>Dejá que asome</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+
+<style>
+/* Secuencia de afiches: cada bloque es una pieza de campaña, separada por la
+   barra naranja del isologotipo — el canto de la ventanilla sobre el que el
+   perro asoma. Tema único: es la marca, no un documento. */
+:root {
+  --tinta:    #0C343A;
+  --tinta-2:  #124A51;
+  --tinta-3:  #16585F;
+  --naranja:  #CE4A22;
+  --crema:    #F4EFE4;
+  --humo:     #A9C5C8;
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto:   "Instrument Sans", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--tinta);
+  color: var(--crema);
+  font-family: var(--texto);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.18rem);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .cifra, .marca-txt {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+
+.env {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+section { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+
+/* ---- la barra: el canto de la ventanilla, el elemento del isologotipo ---- */
+.canto {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--naranja);
+  width: 100%;
+}
+.rotulo {
+  font-family: var(--texto);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--naranja);
+}
+
+/* ============ HERO ============ */
+.hero { padding-block: clamp(2rem, 4vw, 3.5rem) 0; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: end;
+}
+.hero-logo { width: clamp(84px, 11vw, 132px); height: auto; margin-bottom: 1.6rem; }
+.hero h1 {
+  font-size: clamp(3.1rem, 11vw, 7.4rem);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+}
+.hero h1 .sale { color: var(--naranja); display: block; }
+.hero-bajada {
+  margin-top: 1.5rem;
+  max-width: 34ch;
+  color: var(--humo);
+  font-size: clamp(1.02rem, 0.95rem + 0.4vw, 1.3rem);
+}
+.hero-foto {
+  position: relative;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  align-self: end;
+}
+.hero-foto img { width: 100%; height: auto; }
+.hero-canto { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
+
+/* animación de entrada: el titular asoma por detrás del canto */
+@media (prefers-reduced-motion: no-preference) {
+  .asomar { animation: asomar 760ms cubic-bezier(.2,.75,.25,1) both; }
+  .asomar-2 { animation-delay: 110ms; }
+  @keyframes asomar {
+    from { transform: translateY(14px); opacity: .35; }
+    to   { transform: none; opacity: 1; }
+  }
+}
+
+/* ============ EL DATO ============ */
+.dato { background: var(--tinta-2); }
+.dato-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+}
+.cifra {
+  font-size: clamp(6rem, 22vw, 15rem);
+  color: var(--naranja);
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+.cifra sup { font-size: 0.34em; vertical-align: top; top: 0.25em; position: relative; }
+.dato h2 { font-size: clamp(1.6rem, 3.6vw, 2.9rem); max-width: 18ch; }
+.dato .fuente {
+  margin-top: 1.1rem;
+  font-size: 0.86rem;
+  color: var(--humo);
+  max-width: 46ch;
+}
+
+/* ============ LA CONTRA ============ */
+.contra h2 { font-size: clamp(1.9rem, 5vw, 3.4rem); max-width: 20ch; margin-bottom: 2.5rem; }
+.dos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.8rem);
+}
+.col {
+  padding: 1.7rem;
+  border-radius: 14px;
+  background: var(--tinta-2);
+  min-width: 0;
+}
+.col.nuestra { background: var(--naranja); color: #2A0E05; }
+.col h3 { font-size: 1.25rem; margin-bottom: 0.9rem; }
+.col ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; }
+.col.nuestra li { font-weight: 500; }
+.col .tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  opacity: 0.75;
+}
+
+/* ============ INSTAGRAM ============ */
+.ig { background: var(--tinta-2); }
+.ig-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-bottom: 2rem;
+}
+.ig-av {
+  width: 92px; height: 92px; flex: none;
+  border-radius: 50%;
+  background: var(--crema);
+  display: grid; place-items: center;
+  border: 3px solid var(--naranja);
+  overflow: hidden;
+}
+.ig-av img { width: 74%; }
+.ig-id { min-width: 0; }
+.ig-id .arroba { font-family: var(--display); font-size: 1.5rem; }
+.ig-id .bio { color: var(--humo); font-size: 0.93rem; max-width: 40ch; margin-top: 0.3rem; }
+.ig-nums { display: flex; gap: 1.6rem; margin-top: 0.7rem; font-size: 0.9rem; }
+.ig-nums b { font-family: var(--display); font-size: 1.05rem; display: block; }
+.ig-nums span { color: var(--humo); }
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.post {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--tinta-3);
+  min-width: 0;
+}
+.post img { width: 100%; height: 100%; object-fit: cover; }
+.post.txt {
+  display: grid;
+  align-content: center;
+  gap: 0.4rem;
+  padding: clamp(0.8rem, 2.2vw, 1.4rem);
+  text-align: center;
+}
+.post.txt .big {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 4.4vw, 2.4rem);
+  line-height: 0.95;
+}
+.post.txt .sm { font-size: clamp(0.72rem, 1.6vw, 0.88rem); color: var(--humo); line-height: 1.35; }
+.post.naranja { background: var(--naranja); }
+.post.naranja .big { color: #2A0E05; }
+.post.naranja .sm { color: #5C2510; }
+.pie {
+  margin-top: 1.4rem;
+  color: var(--humo);
+  font-size: 0.92rem;
+  max-width: 62ch;
+}
+
+/* ============ ACCIONES ============ */
+.acciones h2 { font-size: clamp(1.9rem, 5vw, 3.4rem); margin-bottom: 2.2rem; }
+.tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; }
+.acc {
+  padding: 1.5rem;
+  border: 1px solid #27656C;
+  border-radius: 14px;
+  min-width: 0;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+.acc h3 { font-size: 1.12rem; }
+.acc p { color: var(--humo); font-size: 0.95rem; }
+
+/* ============ PRODUCTO ============ */
+.prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; }
+.prod figure { margin: 0; min-width: 0; }
+.prod img { border-radius: 12px; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.prod figcaption { margin-top: 0.7rem; font-size: 0.93rem; color: var(--humo); }
+.prod figcaption b { color: var(--crema); font-weight: 600; display: block; font-family: var(--display); font-size: 1.05rem; }
+
+/* ============ CIERRE ============ */
+.cierre { text-align: center; padding-block: clamp(3.5rem, 8vw, 7rem); }
+.cierre .marca-txt {
+  font-size: clamp(3rem, 13vw, 8.5rem);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+.cierre .claim { font-size: clamp(1.1rem, 3vw, 1.9rem); color: var(--naranja); font-family: var(--display); margin-top: 0.4rem; }
+.cierre .datos { margin-top: 2rem; color: var(--humo); font-size: 0.95rem; display: grid; gap: 0.25rem; }
+.firma { padding-bottom: 2.5rem; text-align: center; color: #5E8B8F; font-size: 0.8rem; }
+
+@media (max-width: 760px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-foto { border-radius: 14px; }
+  .dato-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="env">
+    <div class="hero-grid">
+      <div>
+        <img class="hero-logo asomar" src="img/logo.png" alt="Isologotipo de ASOMA" width="420" height="298">
+        <h1 class="asomar asomar-2">Dejá<br>que<span class="sale">asome</span></h1>
+        <p class="hero-bajada">Un protector acolchado que se calza en el canto del vidrio. El perro sigue sacando la cabeza. El golpe no.</p>
+      </div>
+      <div class="hero-foto">
+        <img src="img/hero.jpg" alt="Perro asomado por la ventanilla de un auto con el protector ASOMA colocado en el borde del vidrio" width="1100" height="1375" fetchpriority="high">
+      </div>
+    </div>
+    <div class="canto hero-canto"></div>
+  </div>
+</section>
+
+<!-- ============================ EL DATO ============================ -->
+<section class="dato">
+  <div class="env">
+    <p class="rotulo" style="margin-bottom:1.6rem">El problema que nadie mide</p>
+    <div class="dato-grid">
+      <p class="cifra">86<sup>%</sup></p>
+      <div>
+        <h2>de los perros que asoman la cabeza se golpean contra el borde del vidrio</h2>
+        <p class="fuente">Encuesta propia a 91 dueños de perro del AMBA, septiembre de 2026. Uno de cada diez terminó en el veterinario. Y la queja número uno sobre los productos que ya existen es que le restringen demasiado el movimiento al animal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LA CONTRA ============================ -->
+<section class="contra">
+  <div class="env">
+    <p class="rotulo" style="margin-bottom:1.2rem">La idea</p>
+    <h2>Toda la categoría resuelve el golpe sacando al perro de la ventanilla.</h2>
+    <div class="dos">
+      <div class="col">
+        <span class="tag">Rejillas, mallas, arneses cortos</span>
+        <h3>Le dicen que no</h3>
+        <ul>
+          <li>Tapan la ventanilla entera</li>
+          <li>Hay que sacarlos para cerrar el vidrio</li>
+          <li>El perro deja de asomarse</li>
+          <li>El 58% de los dueños directamente no usa nada</li>
+        </ul>
+      </div>
+      <div class="col nuestra">
+        <span class="tag">ASOMA</span>
+        <h3>Le dice que sí</h3>
+        <ul>
+          <li>Acolcha el canto, no tapa nada</li>
+          <li>Se pliega y la ventanilla cierra con él puesto</li>
+          <li>Se coloca y se saca con una mano</li>
+          <li>El perro sigue haciendo lo que quiere hacer</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="env"><div class="canto"></div></div>
+
+<!-- ============================ INSTAGRAM ============================ -->
+<section class="ig">
+  <div class="env">
+    <p class="rotulo" style="margin-bottom:1.6rem">La campaña</p>
+    <div class="ig-cab">
+      <div class="ig-av"><img src="img/logo.png" alt=""></div>
+      <div class="ig-id">
+        <p class="arroba">@asoma.ar</p>
+        <p class="bio">Protector de ventanilla para perros. Que asome, sin golpes. · Envíos a todo el AMBA</p>
+        <div class="ig-nums">
+          <span><b>42</b>publicaciones</span>
+          <span><b>1.247</b>seguidores</span>
+          <span><b>#OrejasAlViento</b>etiquetá tu foto</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grilla">
+      <div class="post"><img src="img/hero.jpg" alt="Perro asomado con el protector puesto"></div>
+      <div class="post txt naranja">
+        <p class="big">86 de cada 100</p>
+        <p class="sm">se golpean el hocico contra el vidrio. Y nadie lo sabía.</p>
+      </div>
+      <div class="post"><img src="img/ventana.jpg" alt="El protector colocado sobre el borde del vidrio"></div>
+      <div class="post"><img src="img/perro.jpg" alt="Perro apoyando el mentón sobre el acolchado"></div>
+      <div class="post txt">
+        <p class="big">#OrejasAlViento</p>
+        <p class="sm">Subí a tu perro asomado. Cada mes elegimos una y va al packaging.</p>
+      </div>
+      <div class="post"><img src="img/envase.jpg" alt="El producto en su envase de cartón colgante"></div>
+    </div>
+
+    <p class="pie">El contenido lo hacen los dueños: la foto del perro con las orejas al viento ya la están sacando igual. La campaña solo le pone nombre y la devuelve impresa en la caja del mes siguiente.</p>
+  </div>
+</section>
+
+<div class="env"><div class="canto"></div></div>
+
+<!-- ============================ ACCIONES ============================ -->
+<section class="acciones">
+  <div class="env">
+    <p class="rotulo" style="margin-bottom:1.2rem">Dónde se ve</p>
+    <h2>Tres acciones, un solo mensaje</h2>
+    <div class="tres">
+      <div class="acc">
+        <h3>Exhibidor con ventanilla real</h3>
+        <p>Un recorte de puerta con el vidrio a media altura en el pet shop. El cliente lo calza con la mano antes de comprarlo. El producto se explica solo en tres segundos.</p>
+      </div>
+      <div class="acc">
+        <h3>#OrejasAlViento</h3>
+        <p>Contenido de los propios dueños en Instagram y TikTok. La foto ganadora de cada mes se imprime en el frente del envase, con el nombre del perro.</p>
+      </div>
+      <div class="acc">
+        <h3>Alianzas pet-friendly</h3>
+        <p>Veterinarias, peluquerías caninas y lugares a los que la gente llega en auto con el perro. Ahí el problema ya está en la cabeza del dueño.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRODUCTO ============================ -->
+<section class="prod">
+  <div class="env">
+    <p class="rotulo" style="margin-bottom:1.6rem">El producto</p>
+    <div class="prod-grid">
+      <figure>
+        <img src="img/armado.jpg" alt="Las piezas del protector armadas: base, tapa con gancho y acolchado">
+        <figcaption><b>Dos piezas y una bisagra</b>Polipropileno inyectado, acolchado de espuma de 8 mm forrado en lona. Módulo de 215 mm.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/ventana.jpg" alt="El protector calzado sobre el canto del vidrio, sujeto con dos sopapas">
+        <figcaption><b>Se calza en el canto</b>Dos sopapas lo fijan al vidrio. Entra en cualquier ventanilla de 4 mm.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/envase.jpg" alt="El producto en su envase de cartón colgante">
+        <figcaption><b>$25.000 al público</b>Cartón colgante para percha de pet shop. Uno, dos o tres módulos según la ventanilla.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="env"><div class="canto"></div></div>
+
+<!-- ============================ CIERRE ============================ -->
+<section class="cierre">
+  <div class="env">
+    <p class="marca-txt">ASOMA</p>
+    <p class="claim">Que asome, sin golpes.</p>
+    <div class="datos">
+      <p>@asoma.ar · #OrejasAlViento</p>
+      <p>Lanzamiento en CABA y zona norte · 15.000 unidades al año</p>
+    </div>
+  </div>
+</section>
+
+<p class="firma">Ejberowicz · Luna · Straface — ITBA, Diseño de Producto, 2026</p>
